@@ -49,6 +49,10 @@
 <script src="clips.js"></script>
 <script src="parents.js"></script>
 <script src="game.js"></script>
+<script>/* some phones and browsers can't draw 3D. Say so, and don't leave a child waiting */
+(()=>{const say=t=>{const l=document.getElementById('load');l.hidden=false;l.classList.add('stop');l.textContent=t};let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
+if(!ok)say('MyBuddy can’t open in this browser. Please update Chrome, or try another phone.');
+setTimeout(()=>{if(ok&&!(window.town&&town.here))say('This is taking a long time. Please check the internet, then open MyBuddy again.')},60000)})();</script>
 <script src="town.js"></script>
 </body>
 </html>

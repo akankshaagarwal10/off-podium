@@ -165,3 +165,4 @@ body:has(.cside) #pip{display:none!important}
 @media(max-width:620px){.cside{grid-auto-flow:column;top:86px;gap:8px}#ui .cside button{width:54px;height:54px;min-height:54px}.cside svg{width:28px;height:28px}.show.cpic{top:74px!important;left:14px!important;right:auto!important;width:auto!important;transform:none!important}.cpic .big{transform:scale(.62)!important;transform-origin:top left!important}}
 .par2 .chips.sml button{min-width:48px;min-height:46px;padding:4px 14px}body:has(.feels) .pad,body:has(.feels) #pip,body:has(.feels) #ask{display:none!important}
 body:has(.ask) .pad{display:none!important}
+#load.stop{padding:28px;line-height:1.35;text-align:center;font-size:25px}
