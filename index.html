@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OffPodium</title>
+<meta name="description" content="OffPodium is a free project that helps kids speak everyday English with confidence.">
+<meta name="claude:search" content="Website for OffPodium, a free project that helps kids speak everyday English with confidence. It opens on Buddy, a big blue 3D character with floppy ears, on a spotlit stage. Kids tap his ears, face and hands, then he grabs a mic and jumps off the stage to welcome them. Below are the founder's story as a timeline, folders of free resources, experiences and contact details. A floating bottom bar leads to My story, Resources, Experiences and Contact.">
+<meta name="theme-color" content="#2b1b3d">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ THE OPENING SCENE ============ -->
+<header class="hero" id="top">
+  <h1 class="sr">OffPodium</h1>
+
+  <!-- A still picture of Buddy. It shows while the 3D Buddy loads, and stays if 3D can't run. -->
+  <img class="still" id="still" src="assets/buddy.webp" alt="" width="900" height="900">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <div class="say quiet" id="say"><p id="words" aria-hidden="true"></p><i id="tail"></i></div>
+  <p class="sr" id="spoken" role="status"></p>
+
+  <!-- The same three taps, for keyboards and screen readers -->
+  <div class="keys">
+    <button type="button" data-tap="ears">Tickle Buddy's ears</button>
+    <button type="button" data-tap="face">Change Buddy's face</button>
+    <button type="button" data-tap="hands">High five Buddy</button>
+  </div>
+
+  <div class="ctl">
+    <button type="button" id="skip">Skip</button>
+    <button type="button" id="again" hidden>Watch again</button>
+  </div>
+  <p class="hint off" id="hint">Tap Buddy's ears, face or hands</p>
+</header>
+
+<!-- ============ MY STORY ============ -->
+<main>
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="path">
+    <h2 id="story-title">My story</h2>
+    <ol>
+      <li>
+        <div class="pic"><img src="assets/story/wave.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <p>Hi, I'm Akanksha and at my previous school, I taught a lot of kids in government schools, in my immediate locality, in after-school programs and through the Interact Club, and I saw how different their levels of spoken English were. At home, I taught four kids for years, and helped two of them get into a proper school.</p>
+      </li>
+      <li>
+        <div class="pic"><img src="assets/story/sad.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <p>When those two went for their school admission, they were asked to speak in English, and they struggled to make a basic sentence. I realised that not every kid gets the books and practice I had growing up. In the government schools where I taught, it was even harder. And even the kids who did know some English were hesitant to speak up. They didn't trust themselves.</p>
+      </li>
+    </ol>
+  </div>
+  <blockquote><p>"Even the kids who knew some English were too scared to speak up."</p></blockquote>
+  <div class="path">
+    <ol start="3">
+      <li>
+        <div class="pic"><img src="assets/story/curious.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <p>When I looked at what was already out there, most NGOs and startups focused on formal debating, MUN skills or basic schooling, which these kids were already getting from student volunteers. Almost nobody was teaching the everyday speaking skills they actually need, like talking to a shopkeeper, introducing yourself or speaking up in class. That's what OffPodium focuses on.</p>
+      </li>
+      <li>
+        <div class="pic"><img src="assets/story/cheer.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <p>When I moved to Singapore, I couldn't keep teaching them. So I started OffPodium, free guides for everyday speaking, and I'm building MyBuddy, a free game that protects kids' privacy and is fun enough that they'll want to keep playing.</p>
+      </li>
+      <li>
+        <div class="pic"><img src="assets/story/friend.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <p>I named it MyBuddy because schools have a buddy system, where a buddy helps a new kid fit into the class and the school. Buddy does the same for everyday life, because everyday English is where most kids get stuck.</p>
+      </li>
+      <li>
+        <div class="pic"><img src="assets/story/mic.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <p>Now I'm testing it with kids and changing it to fit their levels and what they like. Later, I want to make a version for kids in Singapore, with help in Mandarin and other languages.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ (the folders and files are listed in js/my-content.js) -->
+<section class="resources" id="resources" aria-labelledby="resources-title">
+  <div class="wrap">
+    <h2 id="resources-title">Resources</h2>
+    <p class="game"><b>MyBuddy</b> <span data-mybuddy>Coming soon</span></p>
+    <div id="folders"><p class="soon">Coming soon</p></div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCES ============ (the videos are listed in js/my-content.js) -->
+<section class="experiences" id="experiences" aria-labelledby="experiences-title">
+  <div class="wrap">
+    <h2 id="experiences-title">Experiences</h2>
+    <div id="videos">
+      <div class="saying"><p>Coming soon</p><img src="assets/buddy-soon.webp" alt="Buddy" width="640" height="640" loading="lazy" data-buddy></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <!-- the background is a picture of the world in the MyBuddy game -->
+  <picture><source media="(max-width: 759px)" srcset="assets/world-tall.webp"><img src="assets/world-wide.webp" alt="" loading="lazy"></picture>
+  <div class="wrap">
+    <h2 id="contact-title">Contact</h2>
+    <dl>
+      <div><dt>Gmail</dt><dd><a href="mailto:akanksha.agarwal1000@gmail.com">akanksha.agarwal1000<wbr>@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+918178475155">+91 8178475155</a></dd></div>
+      <div><dt>MyBuddy</dt><dd><span data-mybuddy>Coming soon</span></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<!-- ============ THE BOTTOM BAR ============ -->
+<nav class="bar" id="bar" aria-label="Sections">
+  <a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.2 3.5 4.5v13.6c3.500-.3 6.500.3 8.500 2 2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>My story</a>
+  <a href="#resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18.500v-12a1.500 1.500 0 0 1 1.500-1.500h4.500l2 2.500H19a1.500 1.500 0 0 1 1.500 1.500v9.500A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500z"/></svg>Resources</a>
+  <a href="#experiences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h14A1.500 1.500 0 0 1 20.500 6v9a1.500 1.500 0 0 1-1.500 1.500h-7L7 20.500v-4H5A1.500 1.500 0 0 1 3.500 15V6A1.500 1.500 0 0 1 5 4.500zM8 9h8M8 12.500h5"/></svg>Experiences</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500h14A1.500 1.500 0 0 1 20.500 7v10a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 0 0 1 3.500 17V7A1.500 1.500 0 0 1 5 5.500zM4 7l8 6 8-6"/></svg>Contact</a>
+</nav>
+
+<script src="js/three.min.js" defer></script>
+<script src="js/buddy.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/my-content.js" defer></script>
+<script src="js/sections.js" defer></script>
+</body>
+</html>
