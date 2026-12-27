@@ -1,0 +1,1 @@
+Put your documents in this folder, then add them to js/my-content.js. You can delete this file once the folder has something in it.
