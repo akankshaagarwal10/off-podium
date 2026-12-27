@@ -6,7 +6,7 @@
 
 /* 1. MYBUDDY LINK. Paste the real link between the quotes, once.
       It updates Resources and Contact together. */
-const MYBUDDY_LINK = 'MYBUDDY_LINK';
+const MYBUDDY_LINK = 'https://akankshaagarwal10.github.io/off-podium/mybuddy/';
 
 
 /* 2. RESOURCES. Put your documents in the "resources" folder.
