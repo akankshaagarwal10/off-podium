@@ -166,3 +166,4 @@ body:has(.cside) #pip{display:none!important}
 .par2 .chips.sml button{min-width:48px;min-height:46px;padding:4px 14px}body:has(.feels) .pad,body:has(.feels) #pip,body:has(.feels) #ask{display:none!important}
 body:has(.ask) .pad{display:none!important}
 #load.stop{padding:28px;line-height:1.35;text-align:center;font-size:25px}
+.par2 .msg{white-space:pre-line;background:#fff;border:3px solid #CFE6F5;border-radius:18px;padding:14px 16px;line-height:1.55}

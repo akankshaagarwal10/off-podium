@@ -1,5 +1,5 @@
 /* keeps the whole game on the device, so it opens without internet. Change the number with each new version. */
-const NAME='mybuddy-14',FILES=['./','style.css','three.min.js','characters.js','pictures.js','pictures2.js','data.js','lines-hindi.js','voice.js','moves.js','engine.js','stage.js','pip.js','story.js','setup.js','level1.js','level2.js','learn.js','grow.js','clips.js','emotes.js','surprise.js','parents.js','manifest.webmanifest','icon-192.png','icon-512.png','home.js','game.js','views.js','town.js'];
+const NAME='mybuddy-15',FILES=['./','style.css','three.min.js','characters.js','pictures.js','pictures2.js','data.js','lines-hindi.js','voice.js','moves.js','engine.js','stage.js','pip.js','story.js','setup.js','level1.js','level2.js','learn.js','grow.js','clips.js','emotes.js','surprise.js','parents.js','manifest.webmanifest','icon-192.png','icon-512.png','home.js','game.js','views.js','town.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('mybuddy-')&&k!==NAME)await caches.delete(k);await self.clients.claim()})()));
 /* newest when online, saved copy when not */
