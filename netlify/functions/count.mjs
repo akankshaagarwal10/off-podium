@@ -1,4 +1,4 @@
-/* Counts MyBuddy players for OffPodium. It keeps no names, no addresses and no code for a child.
+/* Counts OffPodium players for OffPodium. It keeps no names, no addresses and no code for a child.
    POST  one small message from the game or the site
    GET   the totals for the impact page. With the right x-key it also gives every before-and-after row, for the study. */
 import { getStore } from '@netlify/blobs';
@@ -48,7 +48,7 @@ export default async req => {
   const H = { 'Content-Type': 'application/json', 'Vary': 'Origin', ...(ok && from ? { 'Access-Control-Allow-Origin': from, 'Access-Control-Allow-Headers': 'content-type, x-key' } : {}) };
   const send = (o, s = 200, x = {}) => new Response(JSON.stringify(o), { status: s, headers: { ...H, ...x } });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
-  const store = getStore({ name: 'mybuddy', consistency: 'strong' });
+  const store = getStore({ name: 'offpodium', consistency: 'strong' });
   if (req.method === 'POST') {
     if (!ok) return send({ ok: 0 }, 403);
     const t = await req.text(); let m = null; if (t.length < 600) try { m = tidy(JSON.parse(t)); } catch (e) {}
@@ -65,4 +65,4 @@ export default async req => {
   const T = totals(keys, rows);
   return key !== null ? send({ ...T, rows }, 200, { 'Cache-Control': 'no-store' }) : send(T, 200, { 'Cache-Control': 'public, max-age=300', 'Netlify-CDN-Cache-Control': 'public, max-age=600' });
 };
-export const config = { path: '/api/mybuddy', rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
+export const config = { path: '/api/count', rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };

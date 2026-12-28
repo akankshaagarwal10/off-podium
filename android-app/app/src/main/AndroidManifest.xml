@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- INTERNET is used for one thing: the counting in mybuddy/count.js. It never sends a name, a voice or a place. The game works without it. -->
+<!-- INTERNET is used for one thing: the counting in play/count.js. It never sends a name, a voice or a place. The game works without it. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -9,7 +9,7 @@
         <intent><action android:name="android.speech.RecognitionService" /></intent>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
     </queries>
-    <application android:label="MyBuddy" android:icon="@mipmap/ic_launcher" android:theme="@style/Game" android:allowBackup="false">
+    <application android:label="OffPodium" android:icon="@mipmap/ic_launcher" android:theme="@style/Game" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
             <intent-filter>

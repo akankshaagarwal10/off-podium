@@ -1,5 +1,5 @@
 /* ================= words, settings and saving ================= */
-const APP='MyBuddy';
+const APP='OffPodium';
 /* the three speaking levels. The kid never sees these names. */
 const LV=['s','l','t'],LVNAME=['Sprout','Leaf','Tree'];
 /* everything the game remembers. It stays on this device. Numbers and choices only, never sound. */
@@ -13,7 +13,7 @@ let save=function(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));const w
 function logTurn(r,id){const d=dayNo(),L=S.log||(S.log={}),g=L[d]||(L[d]={s:0,t:0,c:0,w:0});g.t++;if(r.r&&r.r.sec)g.s=Math.round((g.s+r.r.sec)*10)/10;if(r.sure)g.c++;if(id&&r.how!=='tap'){S.can=S.can||{};S.can[id]=(S.can[id]||0)+(r.sure?1:.5)}for(const k in L)if(d-k>60)delete L[k]}
 /* a line can be one sentence, or {s,l,t} with one for each level. [Name] becomes the kid's name for Buddy. */
 const say3=(s,l,t)=>({s,l:l||s,t:t||l||s});
-const T=x=>{if(typeof x==='function')x=x();if(x&&typeof x==='object')x=x[LV[S.lv]];return String(x).replace(/\[Name\]/g,S.name||'Buddy').replace(/\[food\]/g,S.food||'pizza').replace(/\[Food\]/g,cap1(S.food||'pizza'))};
+const T=x=>{if(typeof x==='function')x=x();if(x&&typeof x==='object')x=x[LV[S.lv]];return String(x).replace(/\[Name\]/g,S.name||'friend').replace(/\[food\]/g,S.food||'pizza').replace(/\[Food\]/g,cap1(S.food||'pizza'))};
 /* moving between levels, quietly: up after 4 sure answers in a row, down after 3 hard ones in a row */
 function track(sure,hard){if(sure){S.up++;S.down=0;if(S.up>=4&&S.lv<2){S.lv++;S.up=0}}else if(hard){S.down++;S.up=0;if(S.down>=3&&S.lv>0){S.lv--;S.down=0}}else S.up=Math.max(0,S.up-1);save()}
 /* a new word goes into the Word Jar */

@@ -120,6 +120,10 @@ hihelp:{hi:'बोलो, मैं कैसे मदद करूँ?',mix:'�
 whole:{hi:'अब पूरा वाक्य, एक साथ।',mix:'अब पूरा sentence, एक साथ।',easy:'Now the whole thing.'},
 feel_eng:{hi:'जब तुम अंग्रेज़ी बोलते हो, तब तुम्हें कैसा लगता है? जो सच है, वही बोलो। कोई जवाब ग़लत नहीं है।',mix:'जब तुम English बोलते हो, तब कैसा लगता है? जो सच है, वही बोलो। कोई answer wrong नहीं है।',easy:'Tell me how you really feel. There is no wrong answer.'},
 who:{hi:'कौन खेल रहा है? अपनी तस्वीर ढूँढो, और उसे दबाओ।',mix:'कौन खेल रहा है? अपनी picture ढूँढो, और उस पर tap करो।',easy:'Find your picture, and tap it.'},
+story_make:{hi:'अपनी कहानी ख़ुद बनाओ। जो तस्वीर पसंद आए, उसे चुनो।',mix:'अपनी story ख़ुद बनाओ। जो picture पसंद आए, उसे चुनो।',easy:'Pick the picture you like. It goes into your story.'},
+pop:{hi:'जो शब्द सुनो, उसी का गुब्बारा फोड़ो।',mix:'जो word सुनो, उसी का balloon फोड़ो।',easy:'Listen to the word, and tap the picture that goes with it.'},
+build:{hi:'शब्दों को सही जगह पर लगाओ, और पूरा वाक्य बनाओ।',mix:'Words को सही order में लगाओ, और पूरा sentence बनाओ।',easy:'Tap the words in the right order.'},
+night:{hi:'आराम से लेट जाओ, और बस सुनो।',mix:'आराम से लेट जाओ, और बस सुनो।',easy:'Lie down, and just listen.'},
 any:{hi:'कोई जल्दी नहीं है। पहले सुनो, फिर मेरे साथ धीरे-धीरे बोलो।',mix:'कोई जल्दी नहीं। पहले सुनो, फिर मेरे साथ slowly बोलो।',easy:'There is no hurry. Listen first. Then say it with me.'}
 };
 /* what the words mean, in plain English. The Hindi meanings are in pip-words.mp3 */

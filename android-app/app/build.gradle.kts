@@ -1,9 +1,9 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
-    namespace = "com.mybuddy.game"
+    namespace = "com.offpodium.game"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.mybuddy.game"
+        applicationId = "com.offpodium.game"
         minSdk = 24
         targetSdk = 34
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()

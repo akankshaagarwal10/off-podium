@@ -1,8 +1,8 @@
 # Builds the Android app each time the game changes, and puts it on the Releases page.
-name: MyBuddy Android app
+name: OffPodium Android app
 on:
   push:
-    paths: ['mybuddy/**', 'android-app/**', '.github/workflows/mybuddy-app.yml']
+    paths: ['play/**', 'android-app/**', '.github/workflows/offpodium-app.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,14 +18,14 @@ jobs:
       - name: Put the game inside the app
         run: |
           mkdir -p android-app/app/src/main/assets/www
-          cp -r mybuddy/. android-app/app/src/main/assets/www/
+          cp -r play/. android-app/app/src/main/assets/www/
       - run: gradle -p android-app assembleDebug --no-daemon
-      - run: cp android-app/app/build/outputs/apk/debug/app-debug.apk MyBuddy.apk
+      - run: cp android-app/app/build/outputs/apk/debug/app-debug.apk OffPodium.apk
       - uses: actions/upload-artifact@v4
-        with: { name: MyBuddy, path: MyBuddy.apk }
+        with: { name: OffPodium, path: OffPodium.apk }
       - name: Put it on the Releases page
         if: github.ref == 'refs/heads/main'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          gh release view mybuddy-app >/dev/null 2>&1 || gh release create mybuddy-app --title "MyBuddy for Android (test version)" --notes "Open MyBuddy.apk on an Android phone to install it."
-          gh release upload mybuddy-app MyBuddy.apk --clobber
+          gh release view offpodium-app >/dev/null 2>&1 || gh release create offpodium-app --title "OffPodium for Android (test version)" --notes "Open OffPodium.apk on an Android phone to install it."
+          gh release upload offpodium-app OffPodium.apk --clobber

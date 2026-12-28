@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OffPodium</title>
 <meta name="description" content="OffPodium is a free project that helps kids speak everyday English with confidence.">
-<meta name="claude:search" content="Website for OffPodium, a free project that helps kids speak everyday English with confidence. It opens on Buddy, a big blue 3D character with floppy ears, on a spotlit stage. Kids tap his ears, face and hands, then he grabs a mic and jumps off the stage to welcome them. Below are the founder's story as a timeline, folders of free resources, experiences and contact details. A floating bottom bar leads to My story, Resources, Experiences and Contact.">
+<meta name="claude:search" content="Website for OffPodium, a free project that helps kids speak everyday English with confidence. It opens on a big blue 3D character with floppy ears, on a spotlit stage. Kids tap his ears, face and hands, then he grabs a mic and jumps off the stage to welcome them. Below are the founder's story as a timeline, folders of free resources, experiences and contact details. A floating bottom bar leads to My story, Resources, Experiences and Contact.">
 <meta name="theme-color" content="#2b1b3d">
 <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -16,8 +16,8 @@
 <header class="hero" id="top">
   <h1 class="sr">OffPodium</h1>
 
-  <!-- A still picture of Buddy. It shows while the 3D Buddy loads, and stays if 3D can't run. -->
-  <img class="still" id="still" src="assets/buddy.webp" alt="" width="900" height="900">
+  <!-- A still picture of the blue character. It shows while the 3D one loads, and stays if 3D can't run. -->
+  <img class="still" id="still" src="assets/hello.webp" alt="" width="900" height="900">
   <canvas id="stage" aria-hidden="true"></canvas>
 
   <div class="say quiet" id="say"><p id="words" aria-hidden="true"></p><i id="tail"></i></div>
@@ -25,16 +25,16 @@
 
   <!-- The same three taps, for keyboards and screen readers -->
   <div class="keys">
-    <button type="button" data-tap="ears">Tickle Buddy's ears</button>
-    <button type="button" data-tap="face">Change Buddy's face</button>
-    <button type="button" data-tap="hands">High five Buddy</button>
+    <button type="button" data-tap="ears">Tickle his ears</button>
+    <button type="button" data-tap="face">Change his face</button>
+    <button type="button" data-tap="hands">High five him</button>
   </div>
 
   <div class="ctl">
     <button type="button" id="skip">Skip</button>
     <button type="button" id="again" hidden>Watch again</button>
   </div>
-  <p class="hint off" id="hint">Tap Buddy's ears, face or hands</p>
+  <p class="hint off" id="hint">Tap his ears, face or hands</p>
 </header>
 
 <!-- ============ MY STORY ============ -->
@@ -62,11 +62,11 @@
       </li>
       <li>
         <div class="pic"><img src="assets/story/cheer.webp" alt="" width="440" height="440" loading="lazy"></div>
-        <p>When I moved to Singapore, I couldn't keep teaching them. So I started OffPodium, free guides for everyday speaking, and I'm building MyBuddy, a free game that protects kids' privacy and is fun enough that they'll want to keep playing.</p>
+        <p>When I moved to Singapore, I couldn't keep teaching them. So I started OffPodium. It has free guides for everyday speaking and a free game that protects kids' privacy and is fun enough that they'll want to keep playing.</p>
       </li>
       <li>
         <div class="pic"><img src="assets/story/friend.webp" alt="" width="440" height="440" loading="lazy"></div>
-        <p>I named it MyBuddy because schools have a buddy system, where a buddy helps a new kid fit into the class and the school. Buddy does the same for everyday life, because everyday English is where most kids get stuck.</p>
+        <p>Many schools ask a friendly kid to help a new kid fit into the class and the school. The OffPodium game does the same for everyday life, because everyday English is where most kids get stuck.</p>
       </li>
       <li>
         <div class="pic"><img src="assets/story/mic.webp" alt="" width="440" height="440" loading="lazy"></div>
@@ -80,7 +80,7 @@
 <section class="resources" id="resources" aria-labelledby="resources-title">
   <div class="wrap">
     <h2 id="resources-title">Resources</h2>
-    <p class="game"><b>MyBuddy</b> <span data-mybuddy>Coming soon</span></p>
+    <p class="game"><b>OffPodium game</b> <span data-play>Coming soon</span></p>
     <div id="folders"><p class="soon">Coming soon</p></div>
   </div>
 </section>
@@ -90,21 +90,21 @@
   <div class="wrap">
     <h2 id="experiences-title">Experiences</h2>
     <div id="videos">
-      <div class="saying"><p>Coming soon</p><img src="assets/buddy-soon.webp" alt="Buddy" width="640" height="640" loading="lazy" data-buddy></div>
+      <div class="saying"><p>Coming soon</p><img src="assets/soon.webp" alt="The blue OffPodium character" width="640" height="640" loading="lazy" data-hop></div>
     </div>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
 <section class="contact" id="contact" aria-labelledby="contact-title">
-  <!-- the background is a picture of the world in the MyBuddy game -->
+  <!-- the background is a picture of the world in the OffPodium game -->
   <picture><source media="(max-width: 759px)" srcset="assets/world-tall.webp"><img src="assets/world-wide.webp" alt="" loading="lazy"></picture>
   <div class="wrap">
     <h2 id="contact-title">Contact</h2>
     <dl>
       <div><dt>Gmail</dt><dd><a href="mailto:akanksha.agarwal1000@gmail.com">akanksha.agarwal1000<wbr>@gmail.com</a></dd></div>
       <div><dt>Phone</dt><dd><span>Coming soon</span></dd></div>
-      <div><dt>MyBuddy</dt><dd><span data-mybuddy>Coming soon</span></dd></div>
+      <div><dt>OffPodium game</dt><dd><span data-play>Coming soon</span></dd></div>
     </dl>
   </div>
 </section>
@@ -119,9 +119,9 @@
 </nav>
 
 <script src="js/three.min.js" defer></script>
-<script src="js/buddy.js" defer></script>
+<script src="js/character.js" defer></script>
 <script src="js/scene.js" defer></script>
-<script src="mybuddy/counter.js" defer></script>
+<script src="play/counter.js" defer></script>
 <script src="js/my-content.js" defer></script>
 <script src="js/sections.js" defer></script>
 </body>

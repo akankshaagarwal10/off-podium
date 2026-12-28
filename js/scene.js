@@ -1,4 +1,4 @@
-/* OffPodium opening scene. Buddy himself lives in buddy.js.
+/* OffPodium opening scene. The character lives in character.js.
    To change what he says, edit SCRIPT. Times are in seconds. */
 (function () {
 'use strict';
@@ -49,7 +49,7 @@ const closeUp = (W, H) => { const h = Math.max(3.45, 2.12 / (W / H)); return { h
 placeBubble(hero.clientWidth / 2, 0, hero.clientWidth);
 
 let busy = true;
-function noThree() {                       // no 3D on this device: Buddy's picture, his words and the bar
+function noThree() {                       // no 3D on this device: his picture, his words and the bar
   still.classList.remove('off'); busy = false; skip.hidden = true; showBar(); say(PICK); placeBubble(hero.clientWidth / 2, 0, hero.clientWidth);
   document.querySelectorAll('[data-tap]').forEach(b => { b.hidden = true; });
   addEventListener('resize', () => { bubbleH = 0; placeBubble(hero.clientWidth / 2, 0, hero.clientWidth); });
@@ -105,7 +105,7 @@ paintSign(); if (document.fonts) document.fonts.load('700 100px Fredoka').then(p
 /* paper stars on strings */
 const starGeo = (() => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, r = i % 2 ? .15 : .30; s[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); } return new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: true, bevelSize: .05, bevelThickness: .04, bevelSegments: 2 }); })();
 const hung = [[-2.1, 7.4, '#ffc93c'], [2.3, 8.3, '#38b6ee'], [-3.6, 9.4, '#ff6b5b'], [.5, 10.1, '#ffc93c'], [3.7, 6.7, '#ffc93c'], [-1.1, 12.2, '#38b6ee'], [2.0, 12.6, '#ff6b5b'], [-3.9, 6.1, '#38b6ee']].map(([x, y, c], i) => { const g = new THREE.Group(); g.position.set(x, 19, -1.6 + (i % 3) * .4); scene.add(g); add(starGeo, mat(c, { emissive: lin(c), emissiveIntensity: .28 }), 0, y - 19, 0, g).scale.setScalar(1.15); add(new THREE.CylinderGeometry(.012, .012, 19 - y), mat('#b79acb'), 0, (y - 19) / 2, 0, g); return g; });
-/* the spotlight: a soft beam that follows Buddy, and the pool it makes */
+/* the spotlight: a soft beam that follows him, and the pool it makes */
 const beam = add(new THREE.CylinderGeometry(.35, 2.1, 1, 40, 1, true).translate(0, -.5, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
   vertexShader: 'varying float h;varying vec3 n,v;void main(){h=uv.y;n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
   fragmentShader: 'varying float h;varying vec3 n,v;void main(){float e=pow(abs(dot(normalize(n),normalize(v))),2.2);gl_FragColor=vec4(vec3(1.,.90,.66)*e*(.035+.17*h)*smoothstep(0.,.18,h),1.);}' })); beam.renderOrder = 5;
@@ -113,7 +113,7 @@ const glowTex = (() => { const c = document.createElement('canvas'); c.width = c
 const pool = add(new THREE.PlaneGeometry(5, 4.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: glowTex, color: lin('#ffdf9a'), transparent: true, opacity: .42, depthWrite: false, blending: THREE.AdditiveBlending }));
 const halo = add(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: glowTex, color: lin('#c06a9a'), transparent: true, opacity: .30, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), 0, TOP + 2.2, -2.7);
 
-/* ---------- Buddy, his mic and his extra moves ---------- */
+/* ---------- the character, his mic and his extra moves ---------- */
 Object.assign(MOODS, {                     // happy and surprised are already his
   laugh: { lids: 0, arch: 1, browY: .8, browTilt: .22, mouthW: .30, smile: .13, open: .36, smirk: 0, tongue: 1, cheek: 1.1, lean: -.05, armL: .2, armR: .2, ear: .9, bob: .8 },
   hello: Object.assign({}, MOODS.happy, { armL: .30, armR: .30, armLf: -.55, armRf: -.55, ear: .8 }),   // paws up, so his hands show in the close-up
@@ -155,7 +155,7 @@ function frame() {
   /* wide: the whole stage, name and all */
   const w = Math.max(7.6, (tall ? 5.9 : 10.5) / a), dw = w / 2 / tan;
   shots.wide = { p: V(0, 3.6, FRONT + dw), l: V(0, tall ? Math.max(2.9, w * .33) : 3.05, 0) };
-  /* end: Buddy down in front on the right, the name still showing on the left */
+  /* end: he is down in front on the right, the name still showing on the left */
   LAND.x = tall ? 2.72 : 3.1; const e = Math.max(6.0, (tall ? 5.3 : 7.6) / a), de = e / 2 / tan, cx = tall ? 1.32 : 1.0;
   shots.end = { p: V(cx, 3.3, LAND.z + de), l: V(cx, e / 2 - Math.max(.95, 112 / H * e), LAND.z) };
 }
@@ -195,7 +195,7 @@ function show(dt) {
 }
 let jolt = 0;
 
-/* ---------- tapping Buddy ---------- */
+/* ---------- tapping him ---------- */
 let faceN = 0, faceT = 0; const tmp = V(0, 0, 0), look = V(0, 0, 0); let lookT = 0;
 function stars(p, n) { const d = tmp.copy(cam.position).sub(p).normalize(), k = shot === 'close' ? .8 : 1.15; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + Math.random() * .5; fx.pop('star', p.clone().addScaledVector(d, .45), V(Math.cos(a) * 2.1 * k, Math.sin(a) * 2.0 * k + .9, .3), { size: (.16 + Math.random() * .14) * k, life: .85, g: 2.6, rot: 1 }); } }
 function tap(what, p, side) {

@@ -1,9 +1,9 @@
-/* ================= counting how many children MyBuddy reaches =================
+/* ================= counting how many children OffPodium reaches =================
    1. A plain "one more child played" and "one child played this week". No name, no number for the child, nothing about them.
    2. Only if a grown-up says yes: the first day next to now (how long the child talked, how it felt, words, books) with an age group.
    There is no name, no voice, no place and no code that joins two messages to the same child.
    If there is no internet, the messages wait on the phone. */
-const COUNT={KEY:'mybuddy-count',url(){const h=location.hostname;if(window.OFFPODIUM_COUNTER)return window.OFFPODIUM_COUNTER.replace(/\/+$/,'')+'/api/mybuddy';return /\.netlify\.app$/.test(h)||window.OFFPODIUM_TEST?'/api/mybuddy':''},
+const COUNT={KEY:'mybuddy-count',url(){const h=location.hostname;if(window.OFFPODIUM_COUNTER)return window.OFFPODIUM_COUNTER.replace(/\/+$/,'')+'/api/count';return /\.netlify\.app$/.test(h)||window.OFFPODIUM_TEST?'/api/count':''},
 box(){try{return JSON.parse(localStorage.getItem(this.KEY)||'null')||{q:[]}}catch(e){return {q:[]}}},keep(b){try{localStorage.setItem(this.KEY,JSON.stringify(b))}catch(e){}},
 put(m){const b=this.box();b.q=b.q.concat(m).slice(-40);this.keep(b);this.send()},
 busy:false,async send(){const u=this.url();if(!u||this.busy||navigator.onLine===false)return;this.busy=true;try{for(let k=0;k<40;k++){const b=this.box(),m=b.q[0];if(!m)break;const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(m),credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok&&r.status!==400)break;const c=this.box();c.q.shift();this.keep(c)}}catch(e){}this.busy=false},

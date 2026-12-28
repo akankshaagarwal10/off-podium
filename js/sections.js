@@ -14,7 +14,7 @@ function fill() {
 const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(fill); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); fill();
 
-/* ---------- stars beside the headings, and a Buddy you can tap ---------- */
+/* ---------- stars beside the headings, and a character you can tap ---------- */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const STAR = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4.900 10.300 11.100 1.500-8.100 7.900 2 11.200L20 29.500 10.100 34.900l2-11.200L4 15.800l11.100-1.500z"/></svg>';
 const COLOURS = { story: ['#ffc93c', '#ff6b5b', '#38b6ee'], resources: ['#ffc93c', '#ff6b5b', '#38b6ee'], experiences: ['#ffffff', '#ff6b5b', '#38b6ee'], contact: ['#ffc93c', '#ffffff', '#ff6b5b'] };
@@ -36,8 +36,8 @@ document.querySelectorAll('main h2').forEach(h => {
   /* with a mouse, the stars lean towards the pointer */
   h.closest('section').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calm.matches) return; stars.forEach(({ s, y }) => { const [cx, cy] = middle(s), dx = e.pageX - cx, dy = e.pageY - cy, d = Math.hypot(dx, dy) || 1, k = d < 260 ? 12 * (1 - d / 260) : 0; s.style.setProperty('--x', (dx / d * k).toFixed(1) + 'px'); s.style.setProperty('--y', (y + dy / d * k).toFixed(1) + 'px'); }); });
 });
-document.querySelectorAll('.story .pic img').forEach(m => { m.dataset.buddy = ''; });
-document.querySelector('main').addEventListener('click', e => { const m = e.target.closest('[data-buddy]'); if (!m) return; const r = m.getBoundingClientRect(); burst(r.left + r.width / 2 + scrollX, r.top + r.height * .35 + scrollY, ['#ffc93c', '#ff6b5b', '#ffffff', '#38b6ee'], 10);
+document.querySelectorAll('.story .pic img').forEach(m => { m.dataset.hop = ''; });
+document.querySelector('main').addEventListener('click', e => { const m = e.target.closest('[data-hop]'); if (!m) return; const r = m.getBoundingClientRect(); burst(r.left + r.width / 2 + scrollX, r.top + r.height * .35 + scrollY, ['#ffc93c', '#ff6b5b', '#ffffff', '#38b6ee'], 10);
   if (!calm.matches) { const base = getComputedStyle(m).transform, b = base === 'none' ? '' : base; m.animate([{ transform: b + ' scale(1.06,.92)' }, { transform: b + ' translateY(-9%) scale(.96,1.05)', offset: .4 }, { transform: b + ' scale(1.04,.95)', offset: .75 }, { transform: b || 'none' }], { duration: 520, easing: 'ease-out' }); } });
 
 if (typeof STORY_PICTURES === 'undefined') return;     // a typing slip in my-content.js: the page still shows "Coming soon"
@@ -47,8 +47,8 @@ const web = u => { u = String(u || '').trim(); return !u ? '' : /^https?:\/\//i.
 const local = (dir, f) => dir + '/' + String(f).trim().split('/').map(encodeURIComponent).join('/');
 const newTab = a => { a.target = '_blank'; a.rel = 'noopener'; return a; };
 
-/* MyBuddy: "Coming soon" until the real link is in */
-if (MYBUDDY_LINK.trim() && MYBUDDY_LINK.trim() !== 'MYBUDDY_LINK') document.querySelectorAll('[data-mybuddy]').forEach(s => { const a = newTab(make('a', 'get', 'Get MyBuddy')); a.href = web(MYBUDDY_LINK); s.replaceWith(a); });
+/* OffPodium: "Coming soon" until the real link is in */
+if (GAME_LINK.trim() && GAME_LINK.trim() !== 'GAME_LINK') document.querySelectorAll('[data-play]').forEach(s => { const a = newTab(make('a', 'get', 'Play OffPodium')); a.href = web(GAME_LINK); s.replaceWith(a); });
 
 /* story pictures */
 document.querySelectorAll('.story .pic').forEach((box, i) => { const p = STORY_PICTURES[i]; if (!p || !p.picture) return; const m = make('img'); m.loading = 'lazy'; m.alt = p.about || ''; m.src = local('pictures', p.picture); box.replaceChildren(m); box.parentNode.classList.add('photo'); });
@@ -68,5 +68,5 @@ if (EXPERIENCES.length) $('videos').replaceChildren(links(EXPERIENCES));
 
 /* counts which free resources are opened. It sends the title only, nothing about the person */
 const counter = window.OFFPODIUM_COUNTER || (/\.netlify\.app$/.test(location.hostname) ? location.origin : '');
-if (counter) $('folders').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const f = a.querySelector('span').textContent.replace(/[^\w .()&,'’-]/g, ' ').slice(0, 80).trim(); if (f) fetch(counter.replace(/\/+$/, '') + '/api/mybuddy', { method: 'POST', body: JSON.stringify({ e: 'file', f }), headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', keepalive: true }).catch(() => {}); });
+if (counter) $('folders').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const f = a.querySelector('span').textContent.replace(/[^\w .()&,'’-]/g, ' ').slice(0, 80).trim(); if (f) fetch(counter.replace(/\/+$/, '') + '/api/count', { method: 'POST', body: JSON.stringify({ e: 'file', f }), headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', keepalive: true }).catch(() => {}); });
 })();

@@ -7,7 +7,7 @@
   --night:#2b1b3d; --night-deep:#1d1129; --night-soft:#4a2f63;
   --coral:#ff6b5b; --sun:#ffc93c; --sky:#38b6ee; --cream:#fff7ea;
   --head:Fredoka,"Trebuchet MS",sans-serif; --text:Nunito,system-ui,sans-serif;
-  --formal:"Source Serif",Georgia,serif;   /* everything below the Buddy intro */
+  --formal:"Source Serif",Georgia,serif;   /* everything below the intro */
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -26,7 +26,7 @@ button{font:700 15px/1 var(--text);cursor:pointer;border:0;border-radius:999px;m
 .still{--s:min(98.55vh,160.4vw);position:absolute;left:50%;bottom:calc(var(--s) * -.1235);width:var(--s);height:var(--s);transform:translateX(-50%);max-width:none;transition:opacity .45s .15s;pointer-events:none}
 .still.off{opacity:0}
 
-/* speech bubble: scene.js moves it with Buddy */
+/* speech bubble: scene.js moves it with him */
 .say{position:absolute;left:0;top:0;width:min(calc(100% - 28px),500px);background:#fff;color:var(--night);border-radius:26px;padding:16px 22px;text-align:center;
   box-shadow:0 7px 0 rgba(20,8,32,.35);font:600 clamp(21px,2.6vw,28px)/1.22 var(--head);pointer-events:none;will-change:transform;transition:opacity .2s}
 .say.quiet{opacity:0}
@@ -67,8 +67,8 @@ main h2{font:600 clamp(36px,5vw,50px)/1.1 var(--formal);letter-spacing:-.01em;ma
 .pic{width:72px;height:72px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px var(--cream)}
 .story li:nth-child(even) .pic{background:var(--coral)}
 .pic img{display:block;width:100%;height:auto;transform:scale(1.22);transform-origin:50% 100%;clip-path:inset(-20% 0 0 0 round 0 0 50% 50%)}
-[data-buddy]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-/* once you add your own picture, it takes Buddy's place */
+[data-hop]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* once you add your own picture, it takes the character's place */
 .story .photo .pic{grid-column:2;order:2;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;overflow:hidden;box-shadow:none;background:#f6e6d6}
 .story .photo p{grid-column:2}
 .story .photo .pic img{height:100%;object-fit:cover;transform:none;clip-path:none}

@@ -12,18 +12,18 @@ tap(){this.tone(520,.06,'triangle',0,.08,700)},pop(){this.tone(340,.1,'sine',0,.
 babble(f,words){(this.bt||[]).forEach(clearTimeout);this.bt=[];if(!f)return;for(let i=0;i<words*2;i++)this.bt.push(setTimeout(()=>this.tone(f*(1+Math.random()*.3),.07,'triangle',0,.1,f*(.9+Math.random()*.3)),i*140))}};
 /* ---------- speaking ---------- */
 const VOX={Buddy:{p:1.35,r:.92,b:520},Pip:{p:1.75,r:.95,b:760},Milo:{p:.95,r:.9,b:270},Clara:{p:1.15,r:.88,b:400},Finn:{p:1.6,r:.9,b:600},Lola:{p:1.3,r:.9,b:460},Nell:{p:1.45,r:.86,b:540},Otto:{p:.55,r:.84,b:150},Ruby:{p:1.25,r:1,b:440},Ivy:{p:1.1,r:.86,b:380},Max:{p:1.05,r:.96,b:330},Gus:{p:.65,r:.72,b:170},Hattie:{p:1,r:.94,b:320},Rosie:{p:1.35,r:.95,b:480},Dex:{p:.8,r:.98,b:230},Benny:{p:1.15,r:.92,b:360},Pickett:{p:.75,r:.86,b:210},Bao:{p:1.1,r:.94,b:320},Berry:{p:1.7,r:.95,b:640},Perry:{p:1.5,r:.86,b:560},Clem:{p:1.6,r:1,b:600},Mudge:{p:.8,r:.84,b:220},Grandpa:{p:.7,r:.78,b:190}};
-let hushN=0;function hush(){hushN++;try{speechSynthesis.cancel()}catch(e){}if(MOUTH.app())try{window.MyBuddyMouth.stop()}catch(e){}if(utter.au){utter.au.pause();utter.au=null}SND.babble(0)}
+let hushN=0;function hush(){hushN++;try{speechSynthesis.cancel()}catch(e){}if(MOUTH.app())try{window.OffPodiumMouth.stop()}catch(e){}if(utter.au){utter.au.pause();utter.au=null}SND.babble(0)}
 /* only voices that live on this device. Internet voices are never used */
 const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>v.localService)}catch(e){return []}};voices();
-/* the Android app speaks with the phone's own voice, because the browser inside an app has none. window.MyBuddyMouth: ready(lang), say(id,json{text,lang,rate,pitch}), stop(). It answers with window.MyBuddySaid(id) */
-const MOUTH={cb:{},n:0,app(l){try{return !!(window.MyBuddyMouth&&window.MyBuddyMouth.ready(l||LANG))}catch(e){return false}}};window.MyBuddySaid=id=>{const f=MOUTH.cb[id];delete MOUTH.cb[id];if(f)f()};
+/* the Android app speaks with the phone's own voice, because the browser inside an app has none. window.OffPodiumMouth: ready(lang), say(id,json{text,lang,rate,pitch}), stop(). It answers with window.OffPodiumSaid(id) */
+const MOUTH={cb:{},n:0,app(l){try{return !!(window.OffPodiumMouth&&window.OffPodiumMouth.ready(l||LANG))}catch(e){return false}}};window.OffPodiumSaid=id=>{const f=MOUTH.cb[id];delete MOUTH.cb[id];if(f)f()};
 const voiceFor=l=>{const v=voices(),c=x=>x.lang.replace('_','-');return v.find(x=>c(x)===l)||(/^en/.test(l)?v.find(x=>c(x)==='en-GB')||v.find(x=>/^en/i.test(x.lang)):v.find(x=>c(x).slice(0,2)===l.slice(0,2)))};
 const hasHindi=()=>MOUTH.app('hi-IN')||!!voiceFor('hi-IN');
 /* says one line. Ends when it has been said, or when hush() is called. o: {slow, lang, rec} */
 function utter(who,text,o){o=o||{};hush();const my=hushN,v0=VOX[who]||VOX.Buddy,r=o.slow?.55:v0.r,n=text.split(' ').length,est=(n*340+500)/r;return new Promise(res=>{let done=false,t;const iv=setInterval(()=>{if(hushN!==my)fin()},40);const fin=()=>{if(!done){done=true;clearInterval(iv);clearTimeout(t);res()}};
 if(o.clip&&S.set.sound){const a=ac();if(a){a.decodeAudioData(o.clip,b=>{if(done||hushN!==my)return fin();const q=a.createBufferSource(),g=a.createGain();q.buffer=b;g.gain.value=1.25;q.connect(g).connect(a.destination);q.onended=fin;utter.au={pause(){try{q.stop()}catch(e){}}};q.start();t=setTimeout(fin,b.duration*1000+900)},fin);return}}
 if(o.rec&&S.set.sound){try{const a=utter.au=new Audio(o.rec);a.onended=a.onerror=fin;a.play().catch(fin);t=setTimeout(fin,30000);return}catch(e){}}
-if(S.set.sound&&MOUTH.app(o.lang)){const id='u'+(++MOUTH.n);MOUTH.cb={[id]:fin};try{window.MyBuddyMouth.say(id,JSON.stringify({text,lang:o.lang||LANG,rate:r,pitch:v0.p}));t=setTimeout(fin,est*2+1500);return}catch(e){}}
+if(S.set.sound&&MOUTH.app(o.lang)){const id='u'+(++MOUTH.n);MOUTH.cb={[id]:fin};try{window.OffPodiumMouth.say(id,JSON.stringify({text,lang:o.lang||LANG,rate:r,pitch:v0.p}));t=setTimeout(fin,est*2+1500);return}catch(e){}}
 const vc=S.set.sound&&voiceFor(o.lang||LANG);if(vc){try{const u=new SpeechSynthesisUtterance(text);u.lang=o.lang||LANG;u.pitch=v0.p;u.rate=r;u.voice=vc;u.onend=u.onerror=fin;speechSynthesis.speak(u);t=setTimeout(fin,est*2+1500);return}catch(e){}}
 if(S.set.sound)SND.babble(v0.b,n);t=setTimeout(fin,est)})}
 /* ---------- the microphone ---------- */
@@ -54,18 +54,18 @@ sec+=add;seg+=add;const real=vo/Math.max(1,all)>=.3,el=(now-t0)/1000,q=(now-last
 if(sec>=.35?q>=(o.hold||1.4):el>(o.wait||9))fin();else if(el>(o.max||20))fin()},50)}
 /* ---------- which ears are we using? ---------- */
 const EARS={comp:null,
-/* window.MyBuddyEars is put there by the Android app. See android/README.md */
-app(){try{return !!(window.MyBuddyEars&&window.MyBuddyEars.ready())}catch(e){return false}},
+/* window.OffPodiumEars is put there by the Android app. See android/README.md */
+app(){try{return !!(window.OffPodiumEars&&window.OffPodiumEars.ready())}catch(e){return false}},
 get kind(){return this.app()?'app':!MIC.usable()?'none':this.comp?'computer':'private'},
 get words(){return this.kind==='app'||this.kind==='computer'},
 /* a grown-up can turn this on, on computers that can do it on the device */
 async tryComputer(){this.comp=null;try{const C=window.SpeechRecognition;if(!C||!C.available||!('processLocally' in C.prototype))return false;for(const l of [LANG,'en-US']){let a=await C.available({langs:[l],processLocally:true});if(a==='downloadable'&&C.install){await C.install({langs:[l],processLocally:true});a=await C.available({langs:[l],processLocally:true})}if(a==='available'){this.comp=l;return true}}}catch(e){}return false}};
 /* the app sends its news here: level (0 to 1), partial words, final words, error */
-let appCB=null;window.MyBuddyHeard=(type,data)=>{if(appCB)appCB(type,data)};
+let appCB=null;window.OffPodiumHeard=(type,data)=>{if(appCB)appCB(type,data)};
 function appListen(o,done){let over=false,t0=performance.now(),last=t0,lastV=0,sec=0,seg=0,run=0,pause=0,start=0,text='',part='',lv=0,peak=0,tm;const words=()=>(text+' '+part).trim();
-const stop=()=>{over=true;clearInterval(tm);appCB=null;SND.listening=false;MIC.cur=MIC.finish=null;try{window.MyBuddyEars.stop()}catch(e){}};
+const stop=()=>{over=true;clearInterval(tm);appCB=null;SND.listening=false;MIC.cur=MIC.finish=null;try{window.OffPodiumEars.stop()}catch(e){}};
 const fin=()=>{if(over)return;const w=words();stop();if(!w&&sec<.35)return done({kind:'quiet'});if(!w)return done({kind:'noise'});done({kind:'voice',sec:Math.round(Math.max(sec,w.split(' ').length*.3)*10)/10,pause,run:Math.round(Math.max(run,seg)*10)/10,start:Math.round(start*10)/10,clear:peak>.35,text:w})};
-MIC.cur=stop;MIC.finish=fin;SND.listening=true;const go=()=>{try{window.MyBuddyEars.start(JSON.stringify({lang:LANG,hints:o.hints||[]}))}catch(e){stop();done({kind:'off'})}};
+MIC.cur=stop;MIC.finish=fin;SND.listening=true;const go=()=>{try{window.OffPodiumEars.start(JSON.stringify({lang:LANG,hints:o.hints||[]}))}catch(e){stop();done({kind:'off'})}};
 appCB=(type,d)=>{if(over)return;if(type==='level'){lv=+d;peak=Math.max(peak,lv)}else if(type==='partial'){part=d;lastV=performance.now()}else if(type==='final'){text=(text+' '+d).trim();part='';if(o.long)go();else fin()}else if(type==='error'){if(d==='permission'){stop();MIC.fail('blocked');return done({kind:'off'})}if(d==='language'||d==='missing'){stop();return done({kind:'off'})}if(o.long&&!over)go();else fin()}};
 tm=setInterval(()=>{const now=performance.now(),dt=(now-last)/1000;last=now;const v=lv>.18;if(v){if(!start)start=(now-t0)/1000;if(lastV&&(now-lastV)/1000>=(o.gap||1.5)){pause++;run=Math.max(run,seg);seg=0}lastV=now;sec+=dt;seg+=dt}if(o.live)o.live(v?lv:0,v?dt:0,sec,words());const el=(now-t0)/1000,q=lastV?(now-lastV)/1000:0;if(lastV?q>=(o.hold||1.4)+.6:el>(o.wait||9))fin();else if(el>(o.max||20))fin()},50);go()}
 function computerListen(o,done){let text='',rec;try{rec=new SpeechRecognition();rec.lang=EARS.comp;rec.processLocally=true;if(rec.processLocally!==true)throw 0;rec.continuous=rec.interimResults=true;rec.onresult=e=>text=[...e.results].map(r=>r[0].transcript).join(' ');rec.onerror=()=>{};rec.start()}catch(e){rec=null}

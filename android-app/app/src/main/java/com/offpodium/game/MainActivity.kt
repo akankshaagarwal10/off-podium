@@ -1,6 +1,6 @@
-// MyBuddy for Android.
+// OffPodium for Android.
 // Shows the game from inside the app, and gives it ears and a voice that stay on the phone.
-package com.mybuddy.game
+package com.offpodium.game
 
 import android.Manifest
 import android.app.Activity
@@ -57,11 +57,11 @@ class MainActivity : Activity() {
                 else { asked = r; requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 8) }
             }
         }
-        web.addJavascriptInterface(Sharer(this), "MyBuddyShare")
+        web.addJavascriptInterface(Sharer(this), "OffPodiumShare")
         ears = Ears(this, web)
         mouth = Mouth(this, web)
-        web.addJavascriptInterface(ears, "MyBuddyEars")
-        web.addJavascriptInterface(mouth, "MyBuddyMouth")
+        web.addJavascriptInterface(ears, "OffPodiumEars")
+        web.addJavascriptInterface(mouth, "OffPodiumMouth")
         web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
     }
 
@@ -145,7 +145,7 @@ class Ears(private val act: Activity, private val web: WebView) {
     }
     private fun words(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
     private fun tell(type: String, d: String) =
-        web.evaluateJavascript("MyBuddyHeard(${JSONObject.quote(type)},${JSONObject.quote(d)})", null)
+        web.evaluateJavascript("OffPodiumHeard(${JSONObject.quote(type)},${JSONObject.quote(d)})", null)
 }
 
 /** The voice. Only uses voices saved on the phone. */
@@ -178,5 +178,5 @@ class Mouth(private val act: Activity, private val web: WebView) {
     }
     @JavascriptInterface fun stop() { tts.stop() }
     fun close() = tts.shutdown()
-    private fun said(id: String) { act.runOnUiThread { web.evaluateJavascript("MyBuddySaid(${JSONObject.quote(id)})", null) } }
+    private fun said(id: String) { act.runOnUiThread { web.evaluateJavascript("OffPodiumSaid(${JSONObject.quote(id)})", null) } }
 }
