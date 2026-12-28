@@ -1,0 +1,8 @@
+@font-face{font-family:Fredoka;src:url(../assets/fonts/fredoka.woff2) format('woff2');font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;font:400 19px/1.55 Fredoka,system-ui,sans-serif;color:#2b1b3d;background:#fff8ec}
+header{background:#2b1b3d;color:#fff;padding:22px 24px 48px;text-align:center}header a{color:#ffc93c;font-weight:600;text-decoration:none;display:block;text-align:left}
+h1{font-size:clamp(26px,5vw,40px);font-weight:600;margin:28px 0 8px;line-height:1.15}.big{font-size:clamp(84px,20vw,170px);font-weight:700;line-height:1;margin:14px 0 0;color:#ffc93c}header p{margin:4px 0}
+main{max-width:760px;margin:auto;padding:16px 24px 64px}section{margin-top:40px}h2{font-size:30px;font-weight:600;margin:0 0 6px}h3{font-size:23px;font-weight:600;margin:34px 0 8px}
+.row{margin:16px 0}.row b{font-weight:600}.bar{display:grid;grid-template-columns:86px 1fr 92px;gap:12px;align-items:center;margin:7px 0}.bar i{display:block;height:22px;border-radius:0 6px 6px 0;background:#c9bfd6;min-width:3px}.bar.now i{background:#1583b8}.bar span:last-child{font-weight:600}
+.wait{background:#fff;border-radius:16px;padding:14px 18px}ul{padding-left:22px}.how{font-size:17px}details{margin-top:24px}summary{cursor:pointer;font-weight:600}form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:12px}input,button{font:inherit;padding:9px 14px;border-radius:12px;border:2px solid #2b1b3d;background:#fff;color:inherit}button{background:#ffc93c;font-weight:600;cursor:pointer}
+@media(max-width:480px){.bar{grid-template-columns:70px 1fr 78px;gap:8px}}

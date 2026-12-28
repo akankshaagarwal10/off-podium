@@ -65,4 +65,8 @@ if (RESOURCES.length) $('folders').replaceChildren(...RESOURCES.map(f => {
   s.append(make('span', '', f.folder)); d.append(s, f.files && f.files.length ? links(f.files) : make('p', 'soon', 'Coming soon')); return d;
 }));
 if (EXPERIENCES.length) $('videos').replaceChildren(links(EXPERIENCES));
+
+/* counts which free resources are opened. It sends the title only, nothing about the person */
+const counter = window.OFFPODIUM_COUNTER || (/\.netlify\.app$/.test(location.hostname) ? location.origin : '');
+if (counter) $('folders').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const f = a.querySelector('span').textContent.replace(/[^\w .()&,'’-]/g, ' ').slice(0, 80).trim(); if (f) fetch(counter.replace(/\/+$/, '') + '/api/mybuddy', { method: 'POST', body: JSON.stringify({ e: 'file', f }), headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', keepalive: true }).catch(() => {}); });
 })();

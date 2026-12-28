@@ -21,6 +21,7 @@ const voiceFor=l=>{const v=voices(),c=x=>x.lang.replace('_','-');return v.find(x
 const hasHindi=()=>MOUTH.app('hi-IN')||!!voiceFor('hi-IN');
 /* says one line. Ends when it has been said, or when hush() is called. o: {slow, lang, rec} */
 function utter(who,text,o){o=o||{};hush();const my=hushN,v0=VOX[who]||VOX.Buddy,r=o.slow?.55:v0.r,n=text.split(' ').length,est=(n*340+500)/r;return new Promise(res=>{let done=false,t;const iv=setInterval(()=>{if(hushN!==my)fin()},40);const fin=()=>{if(!done){done=true;clearInterval(iv);clearTimeout(t);res()}};
+if(o.clip&&S.set.sound){const a=ac();if(a){a.decodeAudioData(o.clip,b=>{if(done||hushN!==my)return fin();const q=a.createBufferSource(),g=a.createGain();q.buffer=b;g.gain.value=1.25;q.connect(g).connect(a.destination);q.onended=fin;utter.au={pause(){try{q.stop()}catch(e){}}};q.start();t=setTimeout(fin,b.duration*1000+900)},fin);return}}
 if(o.rec&&S.set.sound){try{const a=utter.au=new Audio(o.rec);a.onended=a.onerror=fin;a.play().catch(fin);t=setTimeout(fin,30000);return}catch(e){}}
 if(S.set.sound&&MOUTH.app(o.lang)){const id='u'+(++MOUTH.n);MOUTH.cb={[id]:fin};try{window.MyBuddyMouth.say(id,JSON.stringify({text,lang:o.lang||LANG,rate:r,pitch:v0.p}));t=setTimeout(fin,est*2+1500);return}catch(e){}}
 const vc=S.set.sound&&voiceFor(o.lang||LANG);if(vc){try{const u=new SpeechSynthesisUtterance(text);u.lang=o.lang||LANG;u.pitch=v0.p;u.rate=r;u.voice=vc;u.onend=u.onerror=fin;speechSynthesis.speak(u);t=setTimeout(fin,est*2+1500);return}catch(e){}}

@@ -1,0 +1,31 @@
+# Builds the Android app each time the game changes, and puts it on the Releases page.
+name: MyBuddy Android app
+on:
+  push:
+    paths: ['mybuddy/**', 'android-app/**', '.github/workflows/mybuddy-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Put the game inside the app
+        run: |
+          mkdir -p android-app/app/src/main/assets/www
+          cp -r mybuddy/. android-app/app/src/main/assets/www/
+      - run: gradle -p android-app assembleDebug --no-daemon
+      - run: cp android-app/app/build/outputs/apk/debug/app-debug.apk MyBuddy.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: MyBuddy, path: MyBuddy.apk }
+      - name: Put it on the Releases page
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view mybuddy-app >/dev/null 2>&1 || gh release create mybuddy-app --title "MyBuddy for Android (test version)" --notes "Open MyBuddy.apk on an Android phone to install it."
+          gh release upload mybuddy-app MyBuddy.apk --clobber

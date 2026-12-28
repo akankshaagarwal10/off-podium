@@ -167,3 +167,8 @@ body:has(.cside) #pip{display:none!important}
 body:has(.ask) .pad{display:none!important}
 #load.stop{padding:28px;line-height:1.35;text-align:center;font-size:25px}
 .par2 .msg{white-space:pre-line;background:#fff;border:3px solid #CFE6F5;border-radius:18px;padding:14px 16px;line-height:1.55}
+.tray .lng{grid-column:1/-1;flex-direction:row;height:56px;justify-content:center;font-size:17px}.tray .lng svg{width:26px;height:26px}
+.par2 #gs{max-width:110px}.par2 .fld{flex-wrap:wrap}
+.whop .gridp button{position:relative}.whop .gridp i{position:absolute;left:10px;top:8px;font:800 17px/1 Gabarito,sans-serif;opacity:.6}.whop .nw{background:#DDF3DC}.whop .btns{margin-top:18px}.whop .btns svg{width:40px;height:40px}
+.kidsrow button[data-who]{display:flex;align-items:center;gap:12px}.kidsrow button[data-who] svg,.kidsrow button[data-who] img{width:44px;height:44px}.kidsrow button[data-who] small{font-weight:600;font-size:15px;opacity:.65}
+.kl>div{display:grid;grid-template-columns:64px 1fr 62px 52px 84px;gap:6px;align-items:center;padding:8px 6px;border-bottom:1px solid #DDE6F2;font-size:16px}.kl .h{font-size:12.5px;line-height:1.2;align-items:end}.kl .on{background:#FFF3D6;border-radius:12px}.kl svg,.kl img{width:30px;height:30px;vertical-align:middle;margin-left:6px}.kl b{overflow:hidden;text-overflow:ellipsis}
