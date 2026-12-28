@@ -22,7 +22,12 @@ const GAME_LINK = 'https://akankshaagarwal10.github.io/off-podium/play/';
   },
 */
 const RESOURCES = [
-
+  {
+    folder: 'All',
+    files: [
+      { title: 'Effective communication (slides)', document: 'effective-communication.pdf' },
+    ]
+  },
 ];
 
 
