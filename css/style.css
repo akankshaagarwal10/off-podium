@@ -152,3 +152,12 @@ a.get{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .rpage canvas{display:block;width:100%;height:100%}
 .rwait{margin:22vh auto;text-align:center;font-size:21px}
 .rwait a{color:var(--sun)}
+
+/* the impact card in Experiences */
+.impact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:0 0 clamp(36px,5vw,56px);padding:22px 28px;border-radius:22px;background:var(--night);color:#fff;text-decoration:none}
+.inum{font:700 clamp(56px,8vw,84px)/1 var(--head);color:var(--sun)}
+.itext{flex:1 1 220px;display:grid;gap:2px;font-size:18px}
+.itext b{font:600 clamp(23px,2.6vw,28px)/1.2 var(--head)}
+.igo{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--sun);color:var(--night);font:600 18px/1 var(--head)}
+.impact:hover .igo{background:#fff}
+.impact:focus-visible{outline:3px solid var(--night);outline-offset:4px}

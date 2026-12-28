@@ -69,5 +69,10 @@ if (EXPERIENCES.length) $('videos').replaceChildren(links(EXPERIENCES));
 
 /* counts which free resources are opened. It sends the title only, nothing about the person */
 const counter = window.OFFPODIUM_COUNTER || (/\.netlify\.app$/.test(location.hostname) ? location.origin : '');
+/* the live numbers in Experiences, the same ones as on the impact page */
+if (counter) fetch(counter.replace(/\/+$/, '') + '/api/count', { credentials: 'omit' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !(d.players > 0)) return; const n = $('impact-n'); n.textContent = d.players.toLocaleString('en-IN'); n.hidden = false;
+  $('impact-t').textContent = (d.players === 1 ? 'child has' : 'children have') + ' played OffPodium'; $('impact-w').textContent = d.week > 0 ? d.week.toLocaleString('en-IN') + ' played this week' : 'How many kids play, and what changes for them';
+}).catch(() => {});
 if (counter) $('folders').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const f = a.querySelector('span').textContent.replace(/[^\w .()&,'’-]/g, ' ').slice(0, 80).trim(); if (f) fetch(counter.replace(/\/+$/, '') + '/api/count', { method: 'POST', body: JSON.stringify({ e: 'file', f }), headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', keepalive: true }).catch(() => {}); });
 })();
