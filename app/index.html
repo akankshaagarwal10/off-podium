@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OffPodium for Android</title>
+<meta name="description" content="Get the free OffPodium game for Android phones. Everyday English for kids, with no ads.">
+<meta name="theme-color" content="#2b1b3d">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OffPodium">
+<meta property="og:title" content="OffPodium for Android"><meta property="og:description" content="Get the free game. Everyday English for kids, with no ads.">
+<meta property="og:url" content="https://akankshaagarwal10.github.io/off-podium/app/"><meta property="og:image" content="https://akankshaagarwal10.github.io/off-podium/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Fredoka;src:url(../assets/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#2b1b3d;color:#fff;font:400 19px/1.5 Fredoka,system-ui,sans-serif;display:grid;justify-items:center;align-content:center;padding:28px 22px 40px;text-align:center}
+main{width:100%;max-width:460px}
+img{width:210px;height:210px;object-fit:contain}
+h1{font-size:44px;line-height:1.1;font-weight:700;color:#ffc93c}
+#say{margin:10px 0 24px;font-size:21px}
+a.b{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 26px;border-radius:30px;font-size:22px;font-weight:600;text-decoration:none;background:#ffc93c;color:#2b1b3d}
+a.b+a.b{margin-top:14px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+a:focus-visible{outline:3px solid #38b6ee;outline-offset:3px}
+ol{margin:30px 0 0;padding:20px 22px 20px 44px;text-align:left;background:#4a2f63;border-radius:20px}
+li+li{margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<img src="../assets/hello.webp" alt="" width="210" height="210">
+<h1>OffPodium</h1>
+<p id="say" role="status">The free game for Android phones</p>
+<a class="b" id="get" href="https://github.com/akankshaagarwal10/off-podium/releases/download/offpodium-app/OffPodium.apk">Download the app</a>
+<a class="b" id="play" href="../play/">Play without downloading</a>
+<ol id="how"><li>Open the file called OffPodium.apk when it is ready.</li><li>Your phone may ask if you trust it, because it is not from the Play Store. A grown-up should choose.</li><li>Press Install, then open OffPodium.</li></ol>
+</main>
+<script>
+/* on an Android phone the download starts by itself. Other phones and computers get the game in the browser */
+(function () {
+  var u = navigator.userAgent, $ = function (i) { return document.getElementById(i); };
+  if (/Android/i.test(u)) { $('say').textContent = 'Your download is starting. If it doesn’t, press the yellow button.'; setTimeout(function () { location.href = $('get').href; }, 1200); }
+  else if (/iPhone|iPad|iPod/i.test(u)) { $('say').textContent = 'The app is only for Android phones. On this one, play it here.'; $('get').remove(); $('how').remove(); }
+})();
+</script>
+</body>
+</html>
