@@ -48,7 +48,7 @@ const local = (dir, f) => dir + '/' + String(f).trim().split('/').map(encodeURIC
 const newTab = a => { a.target = '_blank'; a.rel = 'noopener'; return a; };
 
 /* OffPodium: "Coming soon" until the real link is in */
-if (GAME_LINK.trim() && GAME_LINK.trim() !== 'GAME_LINK') document.querySelectorAll('[data-play]').forEach(s => { const a = newTab(make('a', 'get', 'Play OffPodium')); a.href = web(GAME_LINK); s.replaceWith(a); });
+if (GAME_LINK.trim() && GAME_LINK.trim() !== 'GAME_LINK') document.querySelectorAll('[data-play]').forEach(s => { const a = newTab(make('a', 'get', 'Play OffPodium')); a.href = /^[\w-]+\/$/.test(GAME_LINK) ? GAME_LINK : web(GAME_LINK); s.replaceWith(a); });
 
 /* story pictures */
 document.querySelectorAll('.story .pic').forEach((box, i) => { const p = STORY_PICTURES[i]; if (!p || !p.picture) return; const m = make('img'); m.loading = 'lazy'; m.alt = p.about || ''; m.src = local('pictures', p.picture); box.replaceChildren(m); box.parentNode.classList.add('photo'); });
@@ -56,7 +56,8 @@ document.querySelectorAll('.story .pic').forEach((box, i) => { const p = STORY_P
 /* a list of documents and videos */
 function links(items) {
   const ul = make('ul', 'links');
-  items.forEach(x => { const a = newTab(make('a')), li = make('li'); a.href = x.video ? web(x.video) : local('resources', x.document); a.append(make('span', '', x.title), make('small', '', x.video ? 'Video' : 'Document')); li.append(a); ul.append(li); });
+  items.forEach(x => { const pdf = !x.video && /\.pdf$/i.test(x.document || '') && window.offPodiumRead, a = pdf ? make('a') : newTab(make('a')), li = make('li'); a.href = x.video ? web(x.video) : pdf ? offPodiumRead.hashOf(x.document) : local('resources', x.document);   /* a PDF opens inside this website (reader.js) */
+     a.append(make('span', '', x.title), make('small', '', x.video ? 'Video' : 'Document')); li.append(a); ul.append(li); });
   return ul;
 }
 if (RESOURCES.length) $('folders').replaceChildren(...RESOURCES.map(f => {

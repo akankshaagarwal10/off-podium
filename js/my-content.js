@@ -4,12 +4,12 @@
    If a title has an apostrophe, use double quotes: "Pip's guide"
    ========================================================================== */
 
-/* 1. GAME LINK. Paste the real link between the quotes, once.
+/* 1. GAME LINK. The game is in the "play" folder of this website.
       It updates Resources and Contact together. */
-const GAME_LINK = 'https://akankshaagarwal10.github.io/off-podium/play/';
+const GAME_LINK = 'play/';
 
 
-/* 2. RESOURCES. Put your documents in the "resources" folder.
+/* 2. RESOURCES. Put your documents in the "resources" folder. A PDF opens inside the website.
       To add a folder, copy these lines and paste
       them just above the ];
 
