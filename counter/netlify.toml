@@ -1,0 +1,16 @@
+# The counter for OffPodium. It is a small Netlify project of its own, kept apart from the website and the game,
+# so it can never slow them down or take them offline.
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  # changes to the website or the game do not rebuild the counter
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+[functions]
+  node_bundler = "esbuild"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'"

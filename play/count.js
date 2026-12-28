@@ -5,7 +5,8 @@
    If there is no internet, the messages wait on the phone. */
 const COUNT={KEY:'mybuddy-count',url(){const h=location.hostname;if(window.OFFPODIUM_COUNTER)return window.OFFPODIUM_COUNTER.replace(/\/+$/,'')+'/api/count';return /\.netlify\.app$/.test(h)||window.OFFPODIUM_TEST?'/api/count':''},
 box(){try{return JSON.parse(localStorage.getItem(this.KEY)||'null')||{q:[]}}catch(e){return {q:[]}}},keep(b){try{localStorage.setItem(this.KEY,JSON.stringify(b))}catch(e){}},
-put(m){const b=this.box();b.q=b.q.concat(m).slice(-40);this.keep(b);this.send()},
+/* i is a random number for this one message, so a message that is sent twice is counted once. It says nothing about the child. d is the day */
+put(m){const x=new Uint8Array(16),t=new Date(),z=k=>String(k).padStart(2,'0');crypto.getRandomValues(x);m=Object.assign({},m,{i:[...x].map(k=>k.toString(16).padStart(2,'0')).join(''),d:`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`});const b=this.box();b.q=b.q.concat(m).slice(-120);this.keep(b);this.send()},
 busy:false,async send(){const u=this.url();if(!u||this.busy||navigator.onLine===false)return;this.busy=true;try{for(let k=0;k<40;k++){const b=this.box(),m=b.q[0];if(!m)break;const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(m),credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok&&r.status!==400)break;const c=this.box();c.q.shift();this.keep(c)}}catch(e){}this.busy=false},
 age(){const a=S.age||0;return !a?'':a<7?'4 to 6':a<10?'7 to 9':'10 to 12'},
 /* days since this child began */
