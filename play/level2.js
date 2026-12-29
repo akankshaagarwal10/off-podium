@@ -56,7 +56,7 @@ await sayIt(say3(`${cap(h.x)} ${t.x}.`,`Draw a ${s.short} ${h.x} ${t.x}.`,`Can y
 if(!k)await coach(teachOf('Size first, then colour, then the thing. A big red ball.','Show big or small with your hands','People can see it before they hear it.','openHands'))}
 const y=await pickOne('Now it’s your turn. Do you want to paint?',[{pic:'brush',short:'Yes, please',y:1},{pic:'shakehead',short:'Not right now'}],{who:'Marco'});let col=pickOf(Object.keys(HUES));if(y.y)col=await paint(n,cv)||col;S.art=cv.toDataURL('image/jpeg',.6);save();town.easel(cv);
 await say('Marco','Everybody, come to the gallery! Our artist is going to tell us about the picture.','excited');await spot('art',.1,-.8,{Nell:[1.7,1.3,-2.6],Marco:[2.9,.7,-2.2]},{b:[-1.6,-.3,.6],w:5.6,h:4.4,y:1.7});
-await sayIt(say3(`My picture. I used ${col}.`,`This is my picture. I used ${col}.`,`This is my picture. I used ${col} because it’s my favourite colour.`),{id:'gallery'});await coach(teachOf('Say one thing about your picture, then stop for a breath, then say the next thing.','Point to the part you are talking about, then look at the people','They look where you point.','point'));
+await sayIt(say3(`My picture. I used ${col}.`,`This is my picture. I used ${col}.`,`This is my picture. I used ${col} because it’s my favourite colour.`),{id:'gallery'});await coach(teachOf('Say one thing about your picture. Stop for a breath. Then say the next thing.','Point to the part you are talking about, then look at the people','They look where you point.','point'));
 await sayIt(say3(`Look, a ${first[2]}!`,`I like the ${first[1]} ${first[2]} best.`,`My favourite part is the ${first[0]} ${first[1]} ${first[2]}.`),{id:'gallery'});['Nell','Marco'].forEach(w=>ST.act(w,'clap'));SND.win();await say('Nell','I want that one on my wall!','amazed');await classDone('art','Marco','Do I have paint on my nose again?')};
 /* finger painting. The colour changes when the kid says it (or taps it) */
 async function paint(n,cv){const g=cv.getContext('2d'),a=el(`<div class="easel"><div class="pt"></div><div class="hues">${Object.entries(HUES).map(([k,v])=>`<button data-c="${k}" aria-label="${k}" style="--h:${v}"></button>`).join('')}</div><div class="btns"><button data-u="1">${PIC.left}Undo</button><button class="go" data-d="1">${PIC.thumb}Finished</button></div></div>`);a.querySelector('.pt').append(cv);cover(null);hud('scene');let c='blue',d=null,used={};const past=[];const set=k=>{c=k;a.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k));utter('Pip',k)};set(c);utter('Marco','Paint with your finger. Tell me the name of each colour you use.');
@@ -78,7 +78,7 @@ const SONG=[['I see the sun, it’s time for','fun',[523,587,659,587,523,587,659
 const tune=async(f,ms)=>{for(const x of f){SND.tone(x,.32,'triangle',0,.16);await wait(ms||270)}};
 CLASS.music=async n=>{await spot('music',.2,1.0,{Rosie:[1.3,0,-.5],Dex:[2.6,-.5,-.6],Benny:[-2.4,-.2,.5]},{b:[-.8,.3,.4],w:6.4,h:4.8,y:1.6});
 await play(`Rosie happy| Welcome to the music room! We’re writing a new song, and we’re stuck.
-Dex cheery| We have the starts of the lines, but the ends keep falling off.
+Dex cheery| We have the starts of the lines. But the ends keep falling off.
 Rosie calm| First, a good breath. A singer sings on the air.
 @ balloon 1`);await loudPlay('Mmmmmm','slide',l=>`translateY(${-l*70}px)`);await say('Benny','Now listen, and sing it back to me. I play one note. It’s a very good note.','proud');
 for(const l of SONG){const line=l[0]+'…';ST.act('Rosie','dance');utter('Rosie',line);await tune(l[2]);live(n);for(;;){const c=await pickOne(line,shuffled([{pic:l[3][2],short:l[3][1],ok:1},{pic:l[4][0],short:l[4][1]},{pic:l[5][0],short:l[5][1]}]),{who:'Rosie'});if(c.ok)break;await popUp(`Listen to the ends. ${cap(l[3][0])}, ${c.short}. ${cap(l[3][0])}, ${l[3][1]}.`,{slow:1})}
@@ -101,7 +101,7 @@ Barnaby happy| Our play is called The Lost Hat. It’s very short and very sad, 
 await say('Barnaby',`A perfect choice. How does ${P[0].split(' ')[0]} stand? Show me with your whole body.`,'excited');ST.act('Buddy',P[2]);await wait(1500);
 await say('Pip','Actors don’t just say the words. They feel them first, and then they speak.','curious');for(const l of mine){const f=FEELS[l[2]],t=topPic(bigPic(f[0],l[3]));ST.act('Buddy',f[1]);await say('Barnaby',`Say this one ${l[3].startsWith('a ')||l[3].startsWith('trying')?'like you’re '+l[3]:'and sound '+l[3]}.`,'curious');await sayIt(say3(...l[1]),{id:'act'});t.remove();if(l===mine[0])await coach(teachOf('Make the feeling big in your voice, even bigger than real life.','Make the same feeling with your face','The person in the last row can see it too.',f[1]))}
 await spot('theatre',0,-3.2,{Barnaby:[1.9,-.2,-.6,.35],Nell:[-2.0,-.1,.6,.35],Tess:[-1.6,5.2,3.1],Marco:[1.9,5.4,3.1],Finn:[.7,4.9,3.1]},{b:[0,.1,0,.35],w:6.4,h:4.6,y:1.7,dir:[0,.14,1]});ST.pair=false;
-await play(`Barnaby calm| Now the real thing. Walk to the middle, stop, look at the people, and only then speak.
+await play(`Barnaby calm| Now the real thing. Walk to the middle and stop. Look at the people, and only then speak.
 @ balloon 1
 Barnaby excited| Ladies and gentlemen! The Lost Hat!`);for(const l of L){if(l[0]==='K'){ST.act('Buddy',FEELS[l[2]][1]);await turn({en:say3(...l[1]),id:'act',silent:1});live(n)}else{ST.act(l[0],{panic:'panic',sad:'comfort',shy:'tuck',angry:'tantrum'}[l[2]]||'nod');await say(l[0],l[1],l[2]==='panic'?'surprised':l[2])}}
 ST.act('Buddy','bow');['Barnaby','Nell'].forEach(w=>ST.act(w,'bow'));['Tess','Marco','Finn'].forEach(w=>ST.act(w,'clap'));SND.win();await wait(1500);await play(`Finn amazed| Did the goat really eat it?
@@ -165,7 +165,7 @@ Duck happy| Quack! Best week ever.
 > Duck proud| We followed it every single day. Quack.
 + hands | Who made the hole? | Who made the hole? | Who made the hole in the sack? | Do you know who made the hole in the sack? | Who asks about a person. Or a goat. | Lean in, like it’s a secret | People share secrets with good listeners. | leanIn
 > Hen curious| Not us! We only have beaks. Ask somebody with teeth.`);await clue(2,'The birds ate the seeds, but they didn’t make the hole. Somebody with teeth did.');
-await spot('farm',1.6,3.9,{Earl:0,Domino:[.9,.3,-.6,0],Hattie:[2.0,-.4,-.6]},{b:[-.9,.3,.5],w:5,h:4.6,y:1.2});await play(`Hattie calm| This goat won’t look at me today. That’s not like her.`);await like('Hattie','And she won’t move either. She’s as stubborn as a mule.','@Domino','As stubborn as a mule means she won’t change her mind. A mule is a kind of horse that hates being told what to do.');
+await spot('farm',1.6,3.9,{Earl:0,Domino:[.9,.3,-.6,0],Hattie:[2.0,-.4,-.6]},{b:[-.9,.3,.5],w:5,h:4.6,y:1.2});await play(`Hattie calm| This goat won’t look at me today. That’s not like her.`);await like('Hattie','And she won’t move either. She’s as stubborn as a mule.','@Domino','As stubborn as a mule means she won’t change her mind. A mule is a kind of horse. It hates being told what to do.');
 await play(`? domino | What do you want to say to Domino?
 + happy | Did you do it? | Was it you? | Did you chew the sack? | Domino, did you chew a hole in the sack? | Use a calm voice, not an angry one. | Get down low | A small, calm person is easy to tell the truth to. | crouch
 > Domino shy| Meh. Maybe. A little bit.
@@ -183,7 +183,7 @@ OO.r={rest:['You asked good questions, and you listened to the answers. That’s
 const DD={},ORD=[{who:'Clara',name:'Ms. Clara',items:[['two','milk','bottles of milk'],['one','bread','loaf of bread']],addr:'number seven, Home Street',n:7,line:'Hello! This is Clara. Could you send me two bottles of milk and one loaf of bread, please?',at:['street',23.2,-2.4]},{who:'Grandpa',name:'Milo’s grandpa',items:[['three','banana','bananas'],['one','soup','bowl of soup']],addr:'number two, Home Street',n:2,line:'Hello? Is this thing on? I want three bananas and one hot soup.',at:['street',-7.8,.4]}];
 DD.d1=async n=>{await spot('mart',7.2,7.3,{Lola:[1.7,-.9,-.9,.25],Max:0},{b:[-1.0,.3,1.1],w:4.6,h:4.4,y:1.3});
 await play(`Lola sassy| You came. Good. The phone never stops, and I only have two paws.
-Lola calm| Three rules. Say hello, say the name of the shop, and ask how you can help.
+Lola calm| Three rules. Say hello, and say the name of the shop. Then ask how you can help.
 Pip curious| On the phone, nobody can see your face. So your voice has to smile for you.
 ? phone1 | The phone is ringing. What do you say?
 + phone | Hello, Moonberry Mart | Hello, Moonberry Mart. | Hello, Moonberry Mart. How can I help you? | Good morning, Moonberry Mart. This is [Name]. How can I help you? | Smile while you speak. People can hear a smile. | Stand tall, even on the phone | It makes your voice clear. | smile
@@ -224,12 +224,12 @@ if(!k)await play(`Clara happy| Yes? Oh, it’s you! Come in, come in.
 = fine | I’m fine, thank you. | I’m fine, thank you. Have a nice day! | I’m very well, thank you. Have a lovely day, Ms. Clara!
 ^ I’m fine, thank you. Say it as one smooth line. | Nod and smile | It ends the talk nicely. | nod`);
 else{await play(`Grandpa curious| Eh? Who is it? Speak up, young one!
-Pip calm| He can’t hear very well. Don’t shout. Go slower, open your mouth wide, and send your voice to the back of his garden.
+Pip calm| He can’t hear very well. Don’t shout. Go slower, and open your mouth wide. Send your voice to the back of his garden.
 = door | Your bananas! | Hello! Here is your shopping! | Hello, Grandpa! Here are your three bananas and your hot soup!
-Grandpa happy| Ah! Now I hear you. Clear as a bell!`);await like('Grandpa','Your voice is as clear as a bell.','bell','As clear as a bell means easy to hear, with no fuzzy bits.');await play(`^ Slow, clear and big. That is not the same as shouting. | Stand tall and lift your chin | Your voice goes further. | standTall
+Grandpa happy| Ah! Now I hear you. Clear as a bell!`);await like('Grandpa','Your voice is as clear as a bell.','bell','As clear as a bell means easy to hear. There are no fuzzy bits.');await play(`^ Slow, clear and big. That is not the same as shouting. | Stand tall and lift your chin | Your voice goes further. | standTall
 Grandpa proud| Here, two coins for you. Speak up like that and you’ll go far.`);coins(2)}}
 await card('Delivery badge','phone','Hello, Moonberry Mart. How can I help you?')};
-DD.r={rest:['You answered the phone, you wrote things down and you knocked on two doors. That’s a real job.','Who did you talk to today, and what did you say?','I talked to…'],check:['Did my voice smile on the phone?','Did I say numbers slowly?','Was I honest today?'],mission:'Answer the phone at home with a grown-up. Say hello, and ask who is speaking.',end:'Lola told me you’re her best helper. She said I’m not allowed to tell you.'};
+DD.r={rest:['You answered the phone, and you wrote things down. You knocked on two doors. That’s a real job.','Who did you talk to today, and what did you say?','I talked to…'],check:['Did my voice smile on the phone?','Did I say numbers slowly?','Was I honest today?'],mission:'Answer the phone at home with a grown-up. Say hello, and ask who is speaking.',end:'Lola told me you’re her best helper. She said I’m not allowed to tell you.'};
 /* ================= the Level 2 stage show, then a knock at the door ================= */
 const GG={};
 GG.show=async n=>{const seats={Milo:[-3.0,5.6,3.1],Nell:[-1.7,5.4,3.1],Clara:[2.3,5.7,3.1],Finn:[1.4,5.3,3.1],Hattie:[3.5,5.6,3.1],Otto:[5.0,6.2,3.1],Lola:[-4.4,6.2,3.1],Rosie:[2.6,-.3,-.4,1.07],Dex:[3.6,-1.5,-.4,1.07],Benny:[-2.8,-.9,.4,1.07]};await spot('square',0,-14.7,seats,{b:[0,0,0,1.07],w:6.4,h:5.2,y:2.3,dir:[.08,.13,1]});ST.pair=false;
@@ -249,7 +249,7 @@ const g=await pickOne('What next?',[{pic:'family',short:'Show a grown-up',g:1},{
 GG.knock=async n=>{await spot('room',.2,1.2,{Milo:0,Clara:[1.3,.1,-.5],Finn:[2.4,.4,-.6]},{b:[-1.0,.2,.5],w:5.4});SND.tone(180,.1,'sine',0,.3);SND.tone(180,.1,'sine',.25,.3);await wait(600);
 await play(`Clara nervous| Hi! Do you remember me? I need your help again.
 Finn happy| Hi, [Name]! I didn’t get lost this time.
-Clara sad| The school roof is leaking again, and now it’s dripping onto the library books. The mayor still says there isn’t enough money to fix it.
+Clara sad| The school roof is leaking again. Now it’s dripping onto the library books. The mayor still says there isn’t enough money to fix it.
 Clara calm| There’s a town meeting at the Town Hall on Friday. I want to ask the mayor in front of everyone. Will you help me get ready? Maybe you could even speak too.
 ? level3 | What do you want to say?
 + handup | Yes, I’ll help you | Yes, I’ll help! | Yes, I’ll help you, Ms. Clara. | Of course I’ll help. Let’s make a plan together.
@@ -257,8 +257,8 @@ Clara calm| There’s a town meeting at the Town Hall on Friday. I want to ask t
 > Pip calm| Feeling scared is normal. Even grown-ups feel it. We’ll practise together until it feels easier.
 + shakehead | Not right now | Not now. | Not right now, sorry. | I can’t today, but can I help you tomorrow?
 > Clara happy| That’s okay. I’ll come back tomorrow and ask again.
-Pip proud| That’s the end of Level 2. Ms. Clara’s meeting is still being built. Until then, every class, every friend and every book in town is open.`)};
-GG.r={rest:['You found something you love, and you showed it to the whole town.','What do you want to show people next?','Next, I want to show…'],check:['Did I look at different people?','Did I pause instead of saying umm?','Am I proud of myself?'],mission:'Show your family your picture, dance, song or play. Say two sentences about it first.',end:'Good night, [Name]. I’m proud to be your friend.',last:1};
+Pip proud| That’s the end of Level 2. Ms. Clara’s meeting is still being built. Until then, every class in town is open. So is every friend, and every book.`)};
+GG.r={rest:['You found something you love. You showed it to the whole town.','What do you want to show people next?','Next, I want to show…'],check:['Did I look at different people?','Did I pause instead of saying umm?','Am I proud of myself?'],mission:'Show your family your picture, dance, song or play. Say two sentences about it first.',end:'Good night, [Name]. I’m proud to be your friend.',last:1};
 Object.assign(PATHS,{n:{who:'Nell',list:['room','class','r'],D:NN},o:{who:'Otto',list:['o1','o2','o3','o4','o5','r'],D:OO},d:{who:'Lola',list:['d1','d2','d3','r'],D:DD},g:{who:'Rosie',list:['show','knock','r'],D:GG}});
 SCENES.class=async(n,k)=>{await CLASS[k](n);const c=await pickOne('What next?',[{pic:'dance',short:'Another class',a:1},{pic:'next2',short:'Back to town'}]);if(c.a)return open('centre');open('town','square')};
 SCENES.centre=async n=>{await spot('square',18.0,-3.2,{Tess:[-2.6,.3,.5],Kit:[1.6,.1,-.5]},{b:[-.6,.6,.3],w:6.4,h:5.4,y:1.6});const c=await pickOne('Which class do you want to try?',[['art','pencil','Art'],['dance','dance','Dancing'],['music','note','Singing'],['theatre','stage','Theatre'],['games','ball','Games']].map(x=>({pic:x[1],short:x[2],k:x[0]})));await sayIt(say3(`${c.short}, please!`,`I want to try ${c.short.toLowerCase()}.`,`Can I join the ${c.short.toLowerCase()} class, please?`),{id:'class_pick'});open('class',c.k)};

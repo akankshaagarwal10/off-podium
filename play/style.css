@@ -181,3 +181,7 @@ body:has(.ask) .pad{display:none!important}
 .mk{background:#DDF3DC!important}.tk.wt{background:#FFF3D6}
 @media (prefers-reduced-motion:reduce){.pops button{animation:none}}
 @media(max-width:380px){.par2 nav button{font-size:13.5px;padding-left:2px;padding-right:2px;min-width:0}}
+
+/* v2: one sentence in a bubble, with a tortoise to hear it slowly */
+.cap .cb{display:flex;flex-direction:column;gap:8px;flex:none}.cap .cb button{margin:0;position:static}.cap .cb svg,.cap .cb img{width:30px;height:30px}
+.par2 nav button{padding-left:1px;padding-right:1px;font-size:clamp(13px,3.75vw,18px);min-width:0}.par2 .opn{white-space:nowrap;border-radius:24px;min-width:92px}

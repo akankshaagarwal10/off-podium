@@ -12,6 +12,8 @@ tap(){this.tone(520,.06,'triangle',0,.08,700)},pop(){this.tone(340,.1,'sine',0,.
 babble(f,words){(this.bt||[]).forEach(clearTimeout);this.bt=[];if(!f)return;for(let i=0;i<words*2;i++)this.bt.push(setTimeout(()=>this.tone(f*(1+Math.random()*.3),.07,'triangle',0,.1,f*(.9+Math.random()*.3)),i*140))}};
 /* ---------- speaking ---------- */
 const VOX={Buddy:{p:1.35,r:.92,b:520},Pip:{p:1.75,r:.95,b:760},Milo:{p:.95,r:.9,b:270},Clara:{p:1.15,r:.88,b:400},Finn:{p:1.6,r:.9,b:600},Lola:{p:1.3,r:.9,b:460},Nell:{p:1.45,r:.86,b:540},Otto:{p:.55,r:.84,b:150},Ruby:{p:1.25,r:1,b:440},Ivy:{p:1.1,r:.86,b:380},Max:{p:1.05,r:.96,b:330},Gus:{p:.65,r:.72,b:170},Hattie:{p:1,r:.94,b:320},Rosie:{p:1.35,r:.95,b:480},Dex:{p:.8,r:.98,b:230},Benny:{p:1.15,r:.92,b:360},Pickett:{p:.75,r:.86,b:210},Bao:{p:1.1,r:.94,b:320},Berry:{p:1.7,r:.95,b:640},Perry:{p:1.5,r:.86,b:560},Clem:{p:1.6,r:1,b:600},Mudge:{p:.8,r:.84,b:220},Grandpa:{p:.7,r:.78,b:190}};
+/* beginners hear everybody speak more slowly. It gets faster by itself when their speaking level goes up */
+const PACE=[.8,.9,1],pace=()=>PACE[S.lv]||1;
 let hushN=0;function hush(){hushN++;try{speechSynthesis.cancel()}catch(e){}if(MOUTH.app())try{window.OffPodiumMouth.stop()}catch(e){}if(utter.au){utter.au.pause();utter.au=null}SND.babble(0)}
 /* only voices that live on this device. Internet voices are never used */
 const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>v.localService)}catch(e){return []}};voices();
@@ -20,7 +22,7 @@ const MOUTH={cb:{},n:0,app(l){try{return !!(window.OffPodiumMouth&&window.OffPod
 const voiceFor=l=>{const v=voices(),c=x=>x.lang.replace('_','-');return v.find(x=>c(x)===l)||(/^en/.test(l)?v.find(x=>c(x)==='en-GB')||v.find(x=>/^en/i.test(x.lang)):v.find(x=>c(x).slice(0,2)===l.slice(0,2)))};
 const hasHindi=()=>MOUTH.app('hi-IN')||!!voiceFor('hi-IN');
 /* says one line. Ends when it has been said, or when hush() is called. o: {slow, lang, rec} */
-function utter(who,text,o){o=o||{};hush();const my=hushN,v0=VOX[who]||VOX.Buddy,r=o.slow?.55:v0.r,n=text.split(' ').length,est=(n*340+500)/r;return new Promise(res=>{let done=false,t;const iv=setInterval(()=>{if(hushN!==my)fin()},40);const fin=()=>{if(!done){done=true;clearInterval(iv);clearTimeout(t);res()}};
+function utter(who,text,o){o=o||{};hush();const my=hushN,v1=VOX[who]||VOX.Buddy,v0={p:v1.p,b:v1.b,r:v1.r*pace()},r=o.slow?.55:v0.r,n=text.split(' ').length,est=(n*340+500)/r;return new Promise(res=>{let done=false,t;const iv=setInterval(()=>{if(hushN!==my)fin()},40);const fin=()=>{if(!done){done=true;clearInterval(iv);clearTimeout(t);res()}};
 if(o.clip&&S.set.sound){const a=ac();if(a){a.decodeAudioData(o.clip,b=>{if(done||hushN!==my)return fin();const q=a.createBufferSource(),g=a.createGain();q.buffer=b;g.gain.value=1.25;q.connect(g).connect(a.destination);q.onended=fin;utter.au={pause(){try{q.stop()}catch(e){}}};q.start();t=setTimeout(fin,b.duration*1000+900)},fin);return}}
 if(o.rec&&S.set.sound){try{const a=utter.au=new Audio(o.rec);a.onended=a.onerror=fin;a.play().catch(fin);t=setTimeout(fin,30000);return}catch(e){}}
 if(S.set.sound&&MOUTH.app(o.lang)){const id='u'+(++MOUTH.n);MOUTH.cb={[id]:fin};try{window.OffPodiumMouth.say(id,JSON.stringify({text,lang:o.lang||LANG,rate:r,pitch:v0.p}));t=setTimeout(fin,est*2+1500);return}catch(e){}}
